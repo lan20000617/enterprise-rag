@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.rag.mapper.KnowledgeBaseMapper">
+
+    <resultMap id="KnowledgeBaseResultMap" type="com.enterprise.rag.entity.KnowledgeBase">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.enterprise.rag.entity.KnowledgeBase"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO kb_knowledge_base (name, description, created_by, created_at, updated_at)
+        VALUES (#{name}, #{description}, #{createdBy}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <select id="selectById" resultMap="KnowledgeBaseResultMap">
+        SELECT * FROM kb_knowledge_base WHERE id = #{id}
+    </select>
+
+    <update id="updateById" parameterType="com.enterprise.rag.entity.KnowledgeBase">
+        UPDATE kb_knowledge_base
+        SET name = #{name},
+            description = #{description},
+            created_by = #{createdBy},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM kb_knowledge_base WHERE id = #{id}
+    </delete>
+
+    <select id="selectAll" resultMap="KnowledgeBaseResultMap">
+        SELECT * FROM kb_knowledge_base
+    </select>
+
+</mapper>

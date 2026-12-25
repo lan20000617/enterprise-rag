@@ -1,0 +1,46 @@
+:root {
+  --color-primary: #409EFF;
+  --color-sidebar-bg: #17243A;
+  --color-sidebar-active-bg: #2D4668;
+  --color-page-bg: #F3F6FA;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #303133;
+  --color-text-secondary: #909399;
+  --color-border: #E4E7ED;
+
+  --color-sidebar-text: #B9C5D8;
+  --color-sidebar-muted: #8190A7;
+  --color-sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+
+  --app-sidebar-width: 240px;
+  --app-header-height: 64px;
+  --app-content-padding: 24px;
+  --app-card-radius: 8px;
+  --app-gap: 16px;
+
+  --el-color-primary: #409EFF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial,
+    sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-page-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.rag.mapper.SysUserMapper">
+
+    <resultMap id="SysUserResultMap" type="com.enterprise.rag.entity.SysUser">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="nickname" column="nickname"/>
+        <result property="email" column="email"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.enterprise.rag.entity.SysUser"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO sys_user (username, password, nickname, email, status, created_at)
+        VALUES (#{username}, #{password}, #{nickname}, #{email}, #{status}, #{createdAt})
+    </insert>
+
+    <select id="selectById" resultMap="SysUserResultMap">
+        SELECT * FROM sys_user WHERE id = #{id}
+    </select>
+
+    <update id="updateById" parameterType="com.enterprise.rag.entity.SysUser">
+        UPDATE sys_user
+        SET username = #{username},
+            password = #{password},
+            nickname = #{nickname},
+            email = #{email},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_user WHERE id = #{id}
+    </delete>
+
+    <select id="selectByUsername" resultMap="SysUserResultMap">
+        SELECT * FROM sys_user WHERE username = #{username}
+    </select>
+
+    <select id="selectAll" resultMap="SysUserResultMap">
+        SELECT * FROM sys_user
+    </select>
+
+</mapper>

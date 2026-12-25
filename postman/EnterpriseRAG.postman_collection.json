@@ -1,0 +1,1456 @@
+{
+  "info": {
+    "name": "enterprise-rag API Acceptance",
+    "description": "?? D:\\workSpace\\enterprise-rag ?? Controller ??????????????????????? userId?roleId?knowledgeBaseId?documentId?chunkId ???????? baseUrl ? http://localhost:8080??????????",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "username",
+      "value": "postman_user"
+    },
+    {
+      "key": "roleCode",
+      "value": "POSTMAN_ROLE"
+    },
+    {
+      "key": "knowledgeBaseName",
+      "value": "Postman???"
+    },
+    {
+      "key": "fileHash",
+      "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "roleId",
+      "value": ""
+    },
+    {
+      "key": "userRoleId",
+      "value": ""
+    },
+    {
+      "key": "knowledgeBaseId",
+      "value": ""
+    },
+    {
+      "key": "documentId",
+      "value": ""
+    },
+    {
+      "key": "chunkId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Database",
+      "item": [
+        {
+          "name": "????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "???????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/database/test"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SysRoleController",
+      "item": [
+        {
+          "name": "????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"roleCode\": \"{{roleCode}}\", \"roleName\": \"Postman????\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});",
+                  "if (body.data && body.data.id !== undefined) {",
+                  "  pm.collectionVariables.set(\"roleId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??ID????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/roles/{{roleId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles/{{roleId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"roleCode\": \"{{roleCode}}\", \"roleName\": \"Postman????\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/roles"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SysUserController",
+      "item": [
+        {
+          "name": "????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"{{username}}\", \"password\": \"Passw0rd!\", \"nickname\": \"Postman??\", \"email\": \"postman@example.com\", \"status\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});",
+                  "if (body.data && body.data.id !== undefined) {",
+                  "  pm.collectionVariables.set(\"userId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??ID????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "?????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/username/{{username}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/{{userId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"{{username}}\", \"password\": \"Passw0rd!\", \"nickname\": \"Postman????\", \"email\": \"postman_updated@example.com\", \"status\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UserRoleController",
+      "item": [
+        {
+          "name": "???????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/user-roles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\": \"{{userId}}\", \"roleId\": \"{{roleId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});",
+                  "if (body.data && body.data.id !== undefined) {",
+                  "  pm.collectionVariables.set(\"userRoleId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "?????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}/roles"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "???????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/roles/{{roleId}}/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????????",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}/roles/{{roleId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KnowledgeBaseController",
+      "item": [
+        {
+          "name": "?????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-bases",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"{{knowledgeBaseName}}\", \"description\": \"Postman?????\", \"createdBy\": \"{{userId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});",
+                  "if (body.data && body.data.id !== undefined) {",
+                  "  pm.collectionVariables.set(\"knowledgeBaseId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "???????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-bases/{{knowledgeBaseId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "?????",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-bases/{{knowledgeBaseId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"{{knowledgeBaseName}}??\", \"description\": \"Postman????\", \"createdBy\": \"{{userId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "?????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-bases"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KnowledgeDocumentController",
+      "item": [
+        {
+          "name": "??????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-documents",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"knowledgeBaseId\": \"{{knowledgeBaseId}}\", \"fileName\": \"postman-test.txt\", \"filePath\": \"/data/postman/postman-test.txt\", \"fileSize\": 1024, \"fileType\": \"txt\", \"fileHash\": \"{{fileHash}}\", \"chunkCount\": 0, \"status\": \"PENDING\", \"createdBy\": \"{{userId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});",
+                  "if (body.data && body.data.id !== undefined) {",
+                  "  pm.collectionVariables.set(\"documentId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-documents/{{documentId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-documents/{{documentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"knowledgeBaseId\": \"{{knowledgeBaseId}}\", \"fileName\": \"postman-updated.txt\", \"filePath\": \"/data/postman/postman-updated.txt\", \"fileSize\": 2048, \"fileType\": \"txt\", \"fileHash\": \"{{fileHash}}\", \"chunkCount\": 0, \"status\": \"PROCESSING\", \"createdBy\": \"{{userId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-documents?knowledgeBaseId={{knowledgeBaseId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-documents/{{documentId}}/status"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-documents/by-hash?knowledgeBaseId={{knowledgeBaseId}}&fileHash={{fileHash}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KnowledgeChunkController",
+      "item": [
+        {
+          "name": "??????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-chunks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"documentId\": \"{{documentId}}\", \"chunkIndex\": 0, \"content\": \"Postman??????\", \"tokenCount\": 8, \"embedding\": \"[0.1,0.2,0.3]\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});",
+                  "if (body.data && body.data.id !== undefined) {",
+                  "  pm.collectionVariables.set(\"chunkId\", body.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-chunks/{{chunkId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-chunks/{{chunkId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"chunkIndex\": 1, \"content\": \"Postman??????\", \"tokenCount\": 12, \"embedding\": \"[0.4,0.5]\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "?????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-chunks?documentId={{documentId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "???????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-documents/{{documentId}}/chunks"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative Cases",
+      "item": [
+        {
+          "name": "?????????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\": \"Passw0rd!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(400);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "???????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"{{username}}\", \"password\": \"Passw0rd!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(409);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/999999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(404);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "??????????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/roles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"roleName\": \"????\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(400);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????????ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/user-roles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\": \"{{userId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(400);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "?????????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-bases",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"   \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(400);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "???????????ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-documents"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(400);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "?????????",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/knowledge-chunks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"documentId\": \"{{documentId}}\", \"chunkIndex\": -1, \"content\": \"????\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(400);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????????",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/not-exists"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(404);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cleanup",
+      "item": [
+        {
+          "name": "????-??",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-chunks/{{chunkId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????-??",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-documents/{{documentId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????-???",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/knowledge-bases/{{knowledgeBaseId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????-??",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/roles/{{roleId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "????-??",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"??????\", function () {",
+                  "  pm.expect(body.code).to.eql(200);",
+                  "  pm.expect(body).to.have.property(\"message\");",
+                  "  pm.expect(body).to.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

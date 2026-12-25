@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.rag.mapper.KnowledgeChunkMapper">
+
+    <resultMap id="KnowledgeChunkResultMap" type="com.enterprise.rag.entity.KnowledgeChunk">
+        <id property="id" column="id"/>
+        <result property="documentId" column="document_id"/>
+        <result property="chunkIndex" column="chunk_index"/>
+        <result property="content" column="content"/>
+        <result property="tokenCount" column="token_count"/>
+        <result property="embedding" column="embedding"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.enterprise.rag.entity.KnowledgeChunk"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO kb_chunk (document_id, chunk_index, content, token_count, embedding, created_at)
+        VALUES (#{documentId}, #{chunkIndex}, #{content}, #{tokenCount}, #{embedding}, #{createdAt})
+    </insert>
+
+    <select id="selectById" resultMap="KnowledgeChunkResultMap">
+        SELECT * FROM kb_chunk WHERE id = #{id}
+    </select>
+
+    <select id="selectByDocumentId" resultMap="KnowledgeChunkResultMap">
+        SELECT * FROM kb_chunk
+        WHERE document_id = #{documentId}
+        ORDER BY chunk_index ASC
+    </select>
+
+    <select id="selectByDocumentIdAndIndex" resultMap="KnowledgeChunkResultMap">
+        SELECT * FROM kb_chunk
+        WHERE document_id = #{documentId}
+          AND chunk_index = #{chunkIndex}
+        ORDER BY chunk_index ASC
+    </select>
+    <select id="selectByKnowledgeId" resultType="com.enterprise.rag.entity.KnowledgeChunk">
+        SELECT
+        kc.id,
+        kc.document_id,
+        kc.chunk_index,
+        kc.content,
+        kc.embedding
+    FROM kb_chunk kc
+    INNER JOIN kb_document kd
+        ON kc.document_id = kd.id
+    WHERE kd.knowledge_base_id = #{knowledgeBaseId}
+      AND kd.status = 'COMPLETED';
+
+    </select>
+
+    <update id="updateById" parameterType="com.enterprise.rag.entity.KnowledgeChunk">
+        UPDATE kb_chunk
+        SET chunk_index = #{chunkIndex},
+            content = #{content},
+            token_count = #{tokenCount},
+            embedding = #{embedding}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM kb_chunk WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByDocumentId">
+        DELETE FROM kb_chunk WHERE document_id = #{documentId}
+    </delete>
+
+</mapper>
