@@ -1,0 +1,34 @@
+appId: com.enterprise.rag.desktop
+productName: 企业RAG智能知识库
+copyright: Copyright © 2026 企业RAG智能知识库
+directories:
+  output: release
+  buildResources: electron/assets
+files:
+  - electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 企业RAG智能知识库
+  uninstallDisplayName: 企业RAG智能知识库 ${version}
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - zh_CN
+  artifactName: ${productName}-Setup-${version}.${ext}
