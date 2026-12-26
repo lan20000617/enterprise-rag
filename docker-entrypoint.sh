@@ -33,7 +33,7 @@ cleanup() {
         wait "$APP_PID" 2>/dev/null || true
     fi
 
-    # 不主动 logout，保留节点身份状态
+    # 不主动注销 Tailscale 节点，保留身份状态
 
     if [ -n "$TAILSCALED_PID" ] && kill -0 "$TAILSCALED_PID" 2>/dev/null; then
         kill -TERM "$TAILSCALED_PID" 2>/dev/null || true
@@ -168,12 +168,32 @@ else
     log "WARNING: DB_URL is empty"
 fi
 
-# 7. 检查运行配置
+# 7. 映射 Spring Boot 标准数据源环境变量
+if [ -n "${DB_URL:-}" ]; then
+    export SPRING_DATASOURCE_URL="$DB_URL"
+fi
+
+if [ -n "${DB_USERNAME:-}" ]; then
+    export SPRING_DATASOURCE_USERNAME="$DB_USERNAME"
+fi
+
+if [ -n "${DB_PASSWORD:-}" ]; then
+    export SPRING_DATASOURCE_PASSWORD="$DB_PASSWORD"
+fi
+
+log "Spring Boot datasource environment variables configured"
+
+# 8. 检查运行配置
 log "Spring Boot configuration:"
 log "PORT=${PORT:-8080}"
 log "DB_URL is configured: $([ -n "${DB_URL:-}" ] && echo yes || echo no)"
+log "JWT_SECRET is configured: $([ -n "${JWT_SECRET:-}" ] && echo yes || echo no)"
 
-# 8. 启动 Spring Boot
+if [ -z "${JWT_SECRET:-}" ]; then
+    log "WARNING: JWT_SECRET is empty"
+fi
+
+# 9. 启动 Spring Boot
 log "starting Spring Boot on port ${PORT:-8080}"
 
 java ${JAVA_OPTS:-} \
@@ -188,7 +208,7 @@ APP_PID=$!
 
 log "Spring Boot process started with PID ${APP_PID}"
 
-# 9. 监控两个核心进程
+# 10. 监控两个核心进程
 EXIT_CODE=0
 
 while :; do
