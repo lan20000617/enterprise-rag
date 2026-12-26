@@ -7,7 +7,8 @@
 mvnw
 mvnw.cmd
 node_modules
-frontend
+frontend/node_modules
+frontend/dist
 target
 uploads
 postman
