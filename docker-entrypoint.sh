@@ -3,6 +3,7 @@ set -eu
 umask 077
 
 TS_STATE_DIR="${TS_STATE_DIR:-/tmp/tailscale}"
+TS_STATE_FILE="${TS_STATE_FILE:-$TS_STATE_DIR/tailscaled.state}"
 TS_SOCKET="${TS_SOCKET:-$TS_STATE_DIR/tailscaled.sock}"
 TS_HOSTNAME="${TS_HOSTNAME:-enterprise-rag}"
 TS_PROXY_HOST="${TS_PROXY_HOST:-127.0.0.1}"
@@ -32,9 +33,7 @@ cleanup() {
         wait "$APP_PID" 2>/dev/null || true
     fi
 
-    if [ -S "$TS_SOCKET" ]; then
-        tailscale --socket="$TS_SOCKET" logout >/dev/null 2>&1 || true
-    fi
+    # 不主动 logout，保留节点身份状态
 
     if [ -n "$TAILSCALED_PID" ] && kill -0 "$TAILSCALED_PID" 2>/dev/null; then
         kill -TERM "$TAILSCALED_PID" 2>/dev/null || true
@@ -75,7 +74,7 @@ log "starting tailscaled in userspace networking mode"
 # 3. 启动 Tailscale 守护进程
 tailscaled \
     --tun=userspace-networking \
-    --state=mem: \
+    --state="$TS_STATE_FILE" \
     --statedir="$TS_STATE_DIR" \
     --socket="$TS_SOCKET" \
     --port=0 \
@@ -114,7 +113,7 @@ fi
 log "tailscaled socket is ready"
 
 # 5. Tailscale 身份认证
-log "authenticating ephemeral Tailscale node"
+log "authenticating Tailscale node"
 
 tailscale --socket="$TS_SOCKET" up \
     --auth-key="$TS_AUTHKEY" \
@@ -172,7 +171,6 @@ fi
 # 7. 检查运行配置
 log "Spring Boot configuration:"
 log "PORT=${PORT:-8080}"
-log "JAVA_OPTS=${JAVA_OPTS:-<empty>}"
 log "DB_URL is configured: $([ -n "${DB_URL:-}" ] && echo yes || echo no)"
 
 # 8. 启动 Spring Boot
