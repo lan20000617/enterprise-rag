@@ -20,6 +20,7 @@
 
 	<properties>
 		<java.version>21</java.version>
+		<mysql.version>26.10.0</mysql.version>
 	</properties>
 
 	<dependencies>
