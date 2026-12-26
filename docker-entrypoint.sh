@@ -202,6 +202,7 @@ java ${JAVA_OPTS:-} \
     -Dhttps.proxyHost="$TS_PROXY_HOST" \
     -Dhttps.proxyPort="$TS_PROXY_PORT" \
     -Dserver.port="${PORT:-8080}" \
+    -Dspring.profiles.active=prod \
     -jar /app/app.jar "$@" &
 
 APP_PID=$!
